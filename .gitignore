@@ -1,0 +1,4 @@
+__pycache__/
+donnees/
+donnees_a_deposer_sur_sas/
+*.sas7bdat

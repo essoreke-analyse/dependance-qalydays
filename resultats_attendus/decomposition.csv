@@ -1,0 +1,25 @@
+age,sexe,etape,libelle,valeur
+65,Femme,0,0. Méthode du mémoire,2160.2935052013445
+65,Femme,1,1. Suppression du double comptage,1163.2086812175116
+65,Femme,2,2. Mortalité des autonomes à l'âge réel,1149.7026350375222
+65,Femme,3,3. Mortalité en dépendance sur une vraie année,666.9787013529659
+65,Femme,4,4. Modèle mensuel qui vieillit (20 ans),4205.769995702256
+65,Femme,5,5. Rente viagère (jusqu'au décès),9627.118834649486
+65,Homme,0,0. Méthode du mémoire,2551.3857549986456
+65,Homme,1,1. Suppression du double comptage,1399.4114571687687
+65,Homme,2,2. Mortalité des autonomes à l'âge réel,1341.194632427892
+65,Homme,3,3. Mortalité en dépendance sur une vraie année,645.8598898940525
+65,Homme,4,4. Modèle mensuel qui vieillit (20 ans),3346.5869026027253
+65,Homme,5,5. Rente viagère (jusqu'au décès),6512.330461721723
+80,Femme,0,0. Méthode du mémoire,30880.781873446205
+80,Femme,1,1. Suppression du double comptage,17780.694258110685
+80,Femme,2,2. Mortalité des autonomes à l'âge réel,16426.99922218262
+80,Femme,3,3. Mortalité en dépendance sur une vraie année,7391.321518161876
+80,Femme,4,4. Modèle mensuel qui vieillit (20 ans),9952.155333230668
+80,Femme,5,5. Rente viagère (jusqu'au décès),10223.897523662088
+80,Homme,0,0. Méthode du mémoire,24405.78263116053
+80,Homme,1,1. Suppression du double comptage,14260.723897433423
+80,Homme,2,2. Mortalité des autonomes à l'âge réel,11871.031550254562
+80,Homme,3,3. Mortalité en dépendance sur une vraie année,4731.180188921117
+80,Homme,4,4. Modèle mensuel qui vieillit (20 ans),6503.714539579642
+80,Homme,5,5. Rente viagère (jusqu'au décès),6611.731830204598
