@@ -408,6 +408,22 @@ proc sql;
   order by a.scenario, a.sexe;
 quit;
 
+data parts; do part_femmes = 0.4, 0.5, 0.6; output; end; run;
+
+/* Prime unisexe : depuis le 21 décembre 2012 (arrêt Test-Achats), un assureur
+   ne peut plus tarifer selon le sexe. Le tarif unique dépend de la part de femmes
+   dans le portefeuille : prime = engagements totaux / cotisations totales.     */
+proc sql;
+  create table primes_unisexe as
+  select f.age, w.part_femmes,
+         (w.part_femmes * f.prime_unique + (1 - w.part_femmes) * h.prime_unique)
+       / (w.part_femmes * f.annuite      + (1 - w.part_femmes) * h.annuite) as prime_annuelle,
+         f.prime_annuelle as prime_femme, h.prime_annuelle as prime_homme
+  from primes as f, primes as h, parts as w
+  where f.sexe = 1 and h.sexe = 2 and f.age = h.age
+  order by f.age, w.part_femmes;
+quit;
+
 /* Exports CSV (valeurs brutes, sans format, pour Excel ou Power BI) */
 %macro exporter(table);
   proc export data=&table outfile="&sorties/&table..csv" dbms=csv replace; run;
@@ -417,11 +433,13 @@ quit;
 %exporter(primes);
 %exporter(controles);
 %exporter(sensibilites_ecarts);
+%exporter(primes_unisexe);
 
 /* Formats à la française pour le rapport : espace pour les milliers, virgule décimale */
 proc format;
   picture eurfr (round) low-high = '000 000 009' (dig3sep=' ');
   picture eur3fr (round) low-high = '000 000 009,999' (mult=1000 decsep=',' dig3sep=' ');
+  picture pct0fr (round) low-high = '009 %' (mult=100);
   picture dec2fr (round) low-high = '009,99' (mult=100 decsep=',');
   picture pctfr (round) low-high = '009,9 %' (mult=1000 decsep=',');
   picture ecartfr (round) low-<0 = '009 %' (prefix='-' mult=100)
@@ -487,6 +505,16 @@ proc print data=primes noobs label;
         esp_autonome = "Années autonome" esp_dependance = "Années en dépendance"
         proba_demence = "Proba. démence" proba_physique = "Proba. dépendance physique";
 run;
+
+title "Prime unisexe selon la part de femmes dans le portefeuille";
+title2 "Tarification selon le sexe interdite depuis le 21 décembre 2012 (arrêt Test-Achats)";
+proc print data=primes_unisexe(where=(mod(age, 10) = 0)) noobs label;
+  var age part_femmes prime_annuelle prime_femme prime_homme;
+  format part_femmes pct0fr. prime_annuelle prime_femme prime_homme eurfr.;
+  label age = "Âge" part_femmes = "Part de femmes" prime_annuelle = "Prime unisexe (€)"
+        prime_femme = "Prime femme (€)" prime_homme = "Prime homme (€)";
+run;
+title2;
 
 title "Contrôle : espérance de vie à 60 ans, table des autonomes 2024 figée";
 proc print data=controles noobs label;

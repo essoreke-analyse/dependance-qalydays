@@ -6,10 +6,19 @@ C'est la version 2 de mon mémoire de Master 2 MBFA (IRA, Le Mans Université, 2
 
 ## Ce qu'il faut retenir
 
-- **Prime pure annuelle à 60 ans : 526 € pour une femme, 393 € pour un homme**, pour une rente de 1 000 € par mois (taux 1 %, franchise de 3 mois, carence d'un an).
-- **La mortalité en dépendance est l'hypothèse qui pèse le plus** : la baisser de 20 % augmente la prime de 27 % (femme) à 31 % (homme), davantage qu'un choc de 20 % sur l'incidence.
-- **La méthode du mémoire de 2024 surestimait fortement le coût aux grands âges et le sous-estimait aux âges jeunes** : pour une femme autonome à 80 ans, 30 881 € contre 10 224 € avec le modèle corrigé ; à 65 ans, 2 160 € contre 9 627 €.
-- **Les résultats du mémoire sont reproduits au centime près** (47 666,615 € pour une femme de 80 ans), ce qui valide la lecture de l'ancienne méthode avant de la corriger.
+**La question :** combien un assureur doit-il demander chaque année à une personne autonome pour lui garantir 1 000 € par mois, à vie, si elle devient dépendante ?
+
+**1. Le juste prix : environ 460 € par an à 60 ans, en prime pure.**
+Le modèle donne 526 € pour une femme et 393 € pour un homme. Mais depuis le 21 décembre 2012 (arrêt Test-Achats de la Cour de justice de l'Union européenne), un assureur ne peut plus tarifer selon le sexe. Le tarif est donc unique et dépend de la composition du portefeuille : 463 € avec autant de femmes que d'hommes, 477 € avec 60 % de femmes. Un tarif commercial ajouterait frais, commissions et marge.
+
+**2. Le premier risque à piloter est la durée passée en dépendance, pas le nombre d'entrées.**
+Si les dépendants vivent 20 % plus longtemps, la prime doit augmenter de 27 à 31 %. Une hausse de 20 % des entrées en dépendance ne l'augmente que de 18 %. Les progrès médicaux qui allongent la vie en dépendance renchérissent donc directement le produit : c'est l'hypothèse à suivre en priorité et sur laquelle garder une marge de prudence.
+
+**3. Les leviers du contrat pèsent peu sur le prix.**
+Une baisse du taux technique de 0,5 point augmente la prime de 6 % : sur un contrat de plusieurs décennies, l'assureur reste exposé aux taux d'intérêt. Passer la franchise de 3 à 6 mois ne fait baisser la prime que de 6 %. Le délai de carence change à peine le prix (1 à 2 %) : son rôle est de protéger contre les souscriptions de personnes qui se savent déjà fragiles.
+
+**4. Une erreur de méthode fait mal tarifer dans les deux sens.**
+Avec la méthode de mon mémoire de 2024, le produit aurait été 3 fois trop cher à 80 ans et 4,5 fois trop bon marché à 65 ans. Un assureur aurait perdu les clients âgés et attiré surtout les plus jeunes, précisément ceux sur lesquels il aurait perdu de l'argent. D'où l'importance des contrôles : reproduction de l'ancien calcul au centime près, comparaison à la littérature, vérification par un second code indépendant.
 
 Le rapport produit par SAS est consultable ici : [rapport_dependance_v2.pdf](rapport/rapport_dependance_v2.pdf).
 
@@ -79,6 +88,17 @@ La prime est d'abord sensible à la durée passée en dépendance (mortalité de
 | 70 ans | 756 € | 563 € | 1,46 / 0,95 an |
 | 80 ans | 940 € | 689 € | 1,14 / 0,72 an |
 
+Prime unisexe (même prix pour tous, selon la part de femmes dans le portefeuille) :
+
+| Âge | 40 % de femmes | 50 % de femmes | 60 % de femmes |
+|---|---|---|---|
+| 50 ans | 329 € | 339 € | 349 € |
+| 60 ans | 450 € | 463 € | 477 € |
+| 70 ans | 647 € | 667 € | 686 € |
+| 80 ans | 800 € | 825 € | 850 € |
+
+La prime unisexe n'est pas la moyenne des deux primes : c'est le rapport entre les engagements totaux de l'assureur et les cotisations totales attendues, chaque sexe pesant selon sa part dans le portefeuille.
+
 Toutes les valeurs sont dans `resultats_attendus/`. Le programme SAS doit retrouver les mêmes.
 
 ## Limites
@@ -88,6 +108,7 @@ Toutes les valeurs sont dans `resultats_attendus/`. Le programme SAS doit retrou
 - **Âges extrêmes** : pour une entrée en dépendance avant 60 ans, la loi de survie de 60 ans est utilisée ; au-delà de 100 ans, l'incidence de 100 ans ; après 2060, la mortalité de 2060.
 - **Approximation mensuelle** : les risques concurrents (décès, démence, dépendance physique) sont convertis séparément en taux mensuels, ce qui est précis tant que les taux restent faibles.
 - **Pas de sélection médicale à la souscription** ni d'antisélection : un assureur ajusterait les lois.
+- **Prime unisexe indicative** : la part de femmes réellement assurées dépend du réseau de distribution et de l'antisélection ; trois hypothèses (40, 50 et 60 %) sont présentées.
 
 ## Exécuter le programme sur SAS OnDemand for Academics
 
@@ -97,7 +118,7 @@ Toutes les valeurs sont dans `resultats_attendus/`. Le programme SAS doit retrou
    - `stat_dc_dem_dp_2_qmAjuste_F.csv`, `stat_dc_dem_dp_2_qmAjuste_H.csv` ;
    - `dem_2_F_qMensuelsAjustesP.csv`, `dem_2_M_qMensuelsAjustesP.csv`, `dp_2_F_qMensuelsAjustesP.csv`, `dp_2_M_qMensuelsAjustesP.csv`, `dem_dp_2_F_qMensuelsAjustesP.csv`, `dem_dp_2_M_qMensuelsAjustesP.csv`.
 3. Ouvrir `sas/dependance_v2.sas` et le lancer en entier.
-4. Résultats dans `sorties` : cinq fichiers CSV et le rapport `rapport_dependance_v2.pdf`.
+4. Résultats dans `sorties` : six fichiers CSV et le rapport `rapport_dependance_v2.pdf`.
 
 Les hypothèses du produit (taux, rente, franchise, carence) se changent en haut du programme.
 

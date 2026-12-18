@@ -67,3 +67,11 @@ centre = sens[sens.scenario == 1].set_index("sexe").prime_annuelle
 sens["ecart"] = sens.prime_annuelle / sens.sexe.map(centre) - 1
 sens.to_csv(f"{SORTIE}/sensibilites_ecarts.csv", index=False)
 print("Tables écrites dans", os.path.abspath(SORTIE))
+
+# Prime unisexe (tarification selon le sexe interdite depuis le 21 décembre 2012)
+p = pd.read_csv(f"{SORTIE}/primes.csv")
+f, h = p[p.sexe == "Femme"].set_index("age"), p[p.sexe == "Homme"].set_index("age")
+pd.DataFrame([{"age": a, "part_femmes": w,
+               "prime_annuelle": (w * f.prime_unique[a] + (1 - w) * h.prime_unique[a]) / (w * f.annuite[a] + (1 - w) * h.annuite[a]),
+               "prime_femme": f.prime_annuelle[a], "prime_homme": h.prime_annuelle[a]}
+              for a in f.index for w in (0.4, 0.5, 0.6)]).to_csv(f"{SORTIE}/primes_unisexe.csv", index=False)
