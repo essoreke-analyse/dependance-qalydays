@@ -9,7 +9,7 @@ C'est la version 2 de mon mémoire de Master 2 MBFA (IRA, Le Mans Université, 2
 **La question :** combien un assureur doit-il demander chaque année à une personne autonome pour lui garantir 1 000 € par mois, à vie, si elle devient dépendante ?
 
 **1. Le juste prix : environ 460 € par an à 60 ans, en prime pure.**
-Le modèle donne 526 € pour une femme et 393 € pour un homme. Mais depuis le 21 décembre 2012 (arrêt Test-Achats de la Cour de justice de l'Union européenne), un assureur ne peut plus tarifer selon le sexe. Le tarif est donc unique et dépend de la composition du portefeuille : 463 € avec autant de femmes que d'hommes, 477 € avec 60 % de femmes. Un tarif commercial ajouterait frais, commissions et marge.
+Le modèle donne 526 € pour une femme et 393 € pour un homme. Mais depuis le 21 décembre 2012 (arrêt Test-Achats de la Cour de justice de l'Union européenne), un assureur ne peut plus tarifer selon le sexe. Le tarif est donc unique et dépend de la composition du portefeuille : 464 € avec autant de femmes que d'hommes, 477 € avec 60 % de femmes. Un tarif commercial ajouterait frais, commissions et marge.
 
 **2. Le premier risque à piloter est la durée passée en dépendance, pas le nombre d'entrées.**
 Si les dépendants vivent 20 % plus longtemps, la prime doit augmenter de 27 à 31 %. Une hausse de 20 % des entrées en dépendance ne l'augmente que de 18 %. Les progrès médicaux qui allongent la vie en dépendance renchérissent donc directement le produit : c'est l'hypothèse à suivre en priorité et sur laquelle garder une marge de prudence.
@@ -93,7 +93,7 @@ Prime unisexe (même prix pour tous, selon la part de femmes dans le portefeuill
 | Âge | 40 % de femmes | 50 % de femmes | 60 % de femmes |
 |---|---|---|---|
 | 50 ans | 329 € | 339 € | 349 € |
-| 60 ans | 450 € | 463 € | 477 € |
+| 60 ans | 450 € | 464 € | 477 € |
 | 70 ans | 647 € | 667 € | 686 € |
 | 80 ans | 800 € | 825 € | 850 € |
 
